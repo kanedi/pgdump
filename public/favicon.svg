@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark rounded background -->
+  <rect width="64" height="64" rx="16" fill="#0d0d16"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#34d399" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Letter D as a Monitor - Neon Glow -->
+  <g filter="url(#neonGlow)" fill="none" stroke="url(#neonGrad)" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- 🖥 Monitor bezel forming the D shape -->
+    <!-- The bezel outlines the letter D -->
+    <path d="M14 10 L38 10 Q50 10 50 22 L50 42 Q50 54 38 54 L14 54" stroke-width="2.5"/>
+    
+    <!-- Left stem of D = Monitor side profile -->
+    <line x1="14" y1="10" x2="14" y2="54" stroke-width="3"/>
+    
+    <!-- 📊 Screen data lines inside the D (showing it's a monitor display) -->
+    <path d="M18 20 L46 20 M18 26 L46 26 M18 32 L46 32 M18 38 L46 38 M18 44 L46 44" 
+          stroke-width="0.8" opacity="0.35"/>
+    
+    <!-- Vertical grid lines (database table columns) -->
+    <path d="M24 16 L24 48 M30 16 L30 48 M36 16 L36 48 M42 16 L42 48" 
+          stroke-width="0.6" opacity="0.2"/>
+    
+    <!-- 🎯 Active data row highlight -->
+    <line x1="18" y1="32" x2="46" y2="32" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- 🦶 Monitor stand at bottom -->
+    <line x1="14" y1="54" x2="14" y2="58" stroke-width="2" opacity="0.7"/>
+    <path d="M8 58 L20 58" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <!-- Screen glow fill inside the D -->
+  <path d="M17 13 L38 13 Q48 13 48 22 L48 42 Q48 51 38 51 L17 51 Z" 
+        fill="url(#neonGrad)" opacity="0.06"/>
+</svg>

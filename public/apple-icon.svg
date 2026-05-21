@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <defs>
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="180" height="180" rx="40" fill="#0d0d16"/>
+  <rect x="2" y="2" width="176" height="176" rx="38" fill="none" stroke="#34d399" stroke-width="1" opacity="0.12"/>
+
+  <g filter="url(#neonGlow)" fill="none" stroke="url(#neonGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 30 L108 30 Q142 30 142 62 L142 118 Q142 150 108 150 L42 150" stroke-width="7"/>
+    <line x1="42" y1="30" x2="42" y2="150" stroke-width="8"/>
+    
+    <path d="M52 56 L132 56 M52 72 L132 72 M52 88 L132 88 M52 104 L132 104 M52 120 L132 120" 
+          stroke-width="2" opacity="0.35"/>
+    <path d="M68 40 L68 140 M84 40 L84 140 M100 40 L100 140 M116 40 L116 140" 
+          stroke-width="1.5" opacity="0.2"/>
+    <line x1="52" y1="88" x2="132" y2="88" stroke-width="4" opacity="0.6"/>
+
+    <line x1="42" y1="150" x2="42" y2="160" stroke-width="5" opacity="0.7"/>
+    <path d="M24 160 L60 160" stroke-width="5" opacity="0.7"/>
+  </g>
+
+  <path d="M48 42 L108 42 Q138 42 138 62 L138 118 Q138 140 108 140 L48 140 Z" 
+        fill="url(#neonGrad)" opacity="0.06"/>
+</svg>
